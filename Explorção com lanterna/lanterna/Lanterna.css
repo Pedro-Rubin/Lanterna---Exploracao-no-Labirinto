@@ -1,0 +1,51 @@
+:root{--bg:#e9efee;--fg:#14262b;--panel:#fff;--line:#b9c9c7;--accent:#c98a0b;--muted:#4d6468;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1417;--fg:#e4efed;--panel:#122127;--line:#27424a;--accent:#f2b632;--muted:#8fb0b3}}
+:root[data-theme="dark"]{--bg:#0b1417;--fg:#e4efed;--panel:#122127;--line:#27424a;--accent:#f2b632;--muted:#8fb0b3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 20px;-webkit-user-select:none;user-select:none}
+h1{margin:0 0 2px;font-size:1.5rem;letter-spacing:.02em}
+.sub{margin:0 0 10px;color:var(--muted);font-size:.9rem;text-align:center}
+#hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;font-size:.9rem}
+#hud span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;white-space:nowrap}
+#hud b{color:var(--accent)}
+#stage{position:relative;max-width:100%}
+canvas{display:block;max-width:100%;border:2px solid var(--line);border-radius:10px;background:#070d0f;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:10px;padding:18px;text-align:center;background:rgba(7,13,15,.88);border-radius:10px;color:#e4efed}
+#ov[hidden]{display:none}
+#ov h2{margin:0;font-size:1.4rem}
+#ov p{margin:0;max-width:34ch;line-height:1.45;color:#b5cfd1}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;cursor:pointer;border:1px solid #2f5059;background:#16303a;color:#e4efed;border-radius:8px;padding:10px 16px;min-height:44px}
+button:hover{background:#1d3f4b}
+button:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+button.main{background:#f2b632;border-color:#f2b632;color:#2a1c00;font-weight:700}
+button.main:hover{background:#ffc94f}
+#pad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,52px);gap:6px;margin-top:12px;touch-action:none}
+#pad button{padding:0;font-size:1.3rem;background:var(--panel);color:var(--fg);border-color:var(--line)}
+#pad button:active{background:var(--accent);color:#1d1400}
+#pad .u{grid-column:2}#pad .l{grid-row:2;grid-column:1}#pad .d{grid-row:2;grid-column:2}#pad .r{grid-row:2;grid-column:3}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;width:100%;max-width:540px}
+.chars button,.diffs button{text-align:left;padding:8px 10px;min-height:0;line-height:1.3}
+.chars button small{display:block;color:#9dbcbf;font-size:.74rem;margin-top:3px}
+.chars button[aria-pressed=true],.diffs button[aria-pressed=true]{border-color:#f2b632;background:#26434d;box-shadow:inset 0 0 0 1px #f2b632}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.diffs{display:flex;gap:8px}
+#ov h3{margin:6px 0 0;font-size:.95rem;color:#f2b632}
+#ov ul{text-align:left;max-width:42ch;line-height:1.45;color:#b5cfd1;padding-left:18px;font-size:.88rem;margin:0}
+#ov li,details li{margin:4px 0}
+#ov ul.legend,ul.legend{list-style:none;padding:0}
+ul.legend li{display:flex;align-items:center;gap:10px}
+ul.legend .sw{flex:none;margin:0;width:16px;height:16px}
+details{margin-top:14px;max-width:560px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.88rem;line-height:1.5;color:var(--fg)}
+details summary{cursor:pointer;font-weight:700}
+details ul{padding-left:18px;margin:8px 0}
+details ul.legend{padding:0}
+.info{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#0e1b20;border:1px solid #27424a;border-radius:10px;padding:10px;max-width:540px;width:100%}
+.info canvas{flex:none;border-radius:8px;background:#16303a}
+#ov .info p{font-size:.84rem;margin:4px 0;max-width:none}
+#ov .info h3{margin:0}
+#ov .info .skill{color:#f2b632}
+#ov .info .stats{font-size:.76rem;color:#9dbcbf;letter-spacing:.02em}
+@media (hover:hover) and (pointer:fine){#pad{display:none}}

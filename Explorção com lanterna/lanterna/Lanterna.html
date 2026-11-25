@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanterna – exploração em labirintos</title>
+<link rel="stylesheet" href="Lanterna.css">
+</head>
+<body>
+<h1>Lanterna</h1>
+<p class="sub">Salve a rainha do Reino Azul Celeste, capturada pelo Reino Vermelho.</p>
+<div id="hud" aria-live="polite">
+<span>Fase <b id="hLv">1</b>/10</span><span>Chaves <b id="hKey">0/0</b></span><span>Vidas <b id="hLife">3</b></span><span>Pontos <b id="hScore">0</b></span><span id="hDiff"></span><span id="hOil" hidden>Luz extra <b></b></span><button id="bMenu" style="min-height:32px;padding:3px 12px">Pausa</button>
+</div>
+<div id="stage">
+<canvas id="cv" width="320" height="320" aria-label="Área do jogo"></canvas>
+<div id="ov"></div>
+</div>
+<div id="pad">
+<button class="u" data-d="up" aria-label="Cima">▲</button>
+<button class="l" data-d="left" aria-label="Esquerda">◀</button>
+<button class="d" data-d="down" aria-label="Baixo">▼</button>
+<button class="r" data-d="right" aria-label="Direita">▶</button>
+</div>
+<details id="how"><summary>Como jogar</summary><div id="howBody"></div></details>
+<script src="Lanterna.js"></script>
+</body>
+</html>
